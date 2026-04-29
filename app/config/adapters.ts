@@ -1,0 +1,14 @@
+/*
+Importa fakestoreAdapter y dummyJsonAdapter
+Los agrupa en un objeto con claves descriptivas
+Usa satisfies Record<string, IProductRepository> para validar y preservar autocomplete
+*/
+
+import { fakestoreAdapter } from "../infrastructure/fakestoreapi";
+import { dummyJsonAdapter } from "../infrastructure/dummyjson";
+import { IProductRepository } from "../ports/IProductRepository";
+
+export const adapters = {
+    fakestore: fakestoreAdapter,
+    dummyjson: dummyJsonAdapter,
+} satisfies Record<string, IProductRepository>;

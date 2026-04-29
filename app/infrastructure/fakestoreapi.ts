@@ -3,7 +3,7 @@ import { IProductRepository } from "../ports/IProductRepository";
 type FakestoreProduct = {
     id: number;
     title: string;
-    price: string;
+    price: number;
     description: string;
     image: string;
     rating: {
@@ -11,14 +11,6 @@ type FakestoreProduct = {
         count: number;
     };
 };
-
-function formatPrice(price: string) {
-    const priceFloat = parseFloat(price);
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: 'USD'
-    }).format(priceFloat);
-}
 
 function cleanDescription(description: string) {
     return description.replace(/<[^>]*>/g, '');
@@ -36,10 +28,10 @@ export const fakestoreAdapter: IProductRepository = {
         return products.map((product: FakestoreProduct) => ({
             id: product.id,
             title: product.title,
-            price: formatPrice(product.price),
+            price: product.price,
             description: cleanDescription(product.description),
             image: product.image,
-            rating: product.rating,
+            rating: product.rating.rate,
         }));
     }
 }

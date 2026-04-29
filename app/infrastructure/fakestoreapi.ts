@@ -1,15 +1,9 @@
-/*
-1. Definir un type interno que represente exactamente lo que devuelve fakestoreapi (podés llamarlo FakestoreProduct). 
-2. Escribir una función que haga el fetch a fakestoreapi directamente (no a localhost) y transforme cada FakestoreProduct 
-al Product de tu dominio usando .map().
-*/
-
 import { IProductRepository } from "../ports/IProductRepository";
 
 type FakestoreProduct = {
     id: number;
     title: string;
-    price: number;
+    price: string;
     description: string;
     image: string;
     rating: {
@@ -18,6 +12,17 @@ type FakestoreProduct = {
     };
 };
 
+function formatPrice(price: string) {
+    const priceFloat = parseFloat(price);
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    }).format(priceFloat);
+}
+
+function cleanDescription(description: string) {
+    return description.replace(/<[^>]*>/g, '');
+}
 // Implementación concreta del puerto
 export const fakestoreAdapter: IProductRepository = {
     async findAll() {
@@ -31,8 +36,8 @@ export const fakestoreAdapter: IProductRepository = {
         return products.map((product: FakestoreProduct) => ({
             id: product.id,
             title: product.title,
-            price: product.price,
-            description: product.description,
+            price: formatPrice(product.price),
+            description: cleanDescription(product.description),
             image: product.image,
             rating: product.rating,
         }));

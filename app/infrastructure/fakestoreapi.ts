@@ -23,7 +23,7 @@ function formatPrice(price: string) {
 function cleanDescription(description: string) {
     return description.replace(/<[^>]*>/g, '');
 }
-// Implementación concreta del puerto
+// Object literal o clase -> Implementación concreta del puerto.
 export const fakestoreAdapter: IProductRepository = {
     async findAll() {
         const response = await fetch('https://fakestoreapi.com/products');

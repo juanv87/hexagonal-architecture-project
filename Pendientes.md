@@ -1,0 +1,6 @@
+- Tailwind features
+- Agregar mas metodos a IProductRepository
+- Buscador
+- Filtros
+- Carrito
+- Autenticación

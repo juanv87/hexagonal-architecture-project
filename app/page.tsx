@@ -12,7 +12,17 @@ export default async function Home() {
       <h2>Productos</h2>
       <ul>
         {products.map((product: Product) => (
-          <li key={product.id}>{product.title}</li>
+          <li key={product.id}>
+            <img
+              src={product.image}
+              alt={product.title}
+              width={200}
+              height={200}
+            />
+            {product.title}
+            {product.price}
+            {product.description}
+          </li>
         ))}
       </ul>
     </div>

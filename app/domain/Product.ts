@@ -4,8 +4,8 @@ export interface Product {
     price: number;
     description: string;
     image: string;
-    rating: {
+    rating?: {
         rate: number;
         count: number;
-    };
+    } | number;
 }

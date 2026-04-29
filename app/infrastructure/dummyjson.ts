@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { IProductRepository } from "../ports/IProductRepository";
 
 type DummyjsonProduct = {
@@ -17,6 +18,8 @@ function cleanDescription(description: string) {
 
 export const dummyJsonAdapter: IProductRepository = {
     async findAll() {
+        'use cache';
+        cacheLife('hours')
         const response = await fetch('https://dummyjson.com/products');
         if (!response.ok) {
             throw new Error(`Error al obtener productos: ${response.statusText}`);

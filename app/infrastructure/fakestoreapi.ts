@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { IProductRepository } from "../ports/IProductRepository";
 
 type FakestoreProduct = {
@@ -18,7 +19,13 @@ function cleanDescription(description: string) {
 // Object literal o clase -> Implementación concreta del puerto.
 export const fakestoreAdapter: IProductRepository = {
     async findAll() {
-        const response = await fetch('https://fakestoreapi.com/products');
+        'use cache';
+        cacheLife('hours')
+
+        // Simular latencia
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+
+        const response = await fetch('https://fakestoreapi.com/products?limit=10&offset=0&sort=asc');
         if (!response.ok) {
             throw new Error(`Error al obtener productos: ${response.statusText}`);
         }

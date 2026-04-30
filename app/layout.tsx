@@ -29,18 +29,20 @@ export default function RootLayout({
       className={`${montserrat.variable} ${playwrite.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <header className="container mx-auto py-6 text-center">
-          <h1 className="text-xl font-bold text-zinc-900">My Shop</h1>
-          <nav>
-            <ul className="flex items-center gap-4">
-              <li>
-                <a href="#">Productos</a>
-              </li>
-              <li>
-                <a href="#">Carrito</a>
-              </li>
-            </ul>
-          </nav>
+        <header className="text-center bg-gray-900 text-white">
+          <div className="container mx-auto py-6 ">
+            <h1 className="text-xl font-bold">My Shop</h1>
+            <nav>
+              <ul className="flex items-center gap-4">
+                <li>
+                  <a href="#">Productos</a>
+                </li>
+                <li>
+                  <a href="#">Carrito</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
         </header>
         {children}
       </body>

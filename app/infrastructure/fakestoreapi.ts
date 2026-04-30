@@ -17,6 +17,7 @@ function cleanDescription(description: string) {
     return description.replace(/<[^>]*>/g, '');
 }
 // Object literal o clase -> Implementación concreta del puerto.
+// Estos son los adaptadores, los que se conectan con la API
 export const fakestoreAdapter: IProductRepository = {
     async findAll() {
         'use cache';
@@ -40,5 +41,24 @@ export const fakestoreAdapter: IProductRepository = {
             image: product.image,
             rating: product.rating.rate,
         }));
-    }
+    },
+    async findById(id: number) {
+        'use cache';
+        cacheLife('hours')
+        const response = await fetch(`https://fakestoreapi.com/products/${id}`);
+        if (!response.ok) {
+            throw new Error(`Error al obtener producto: ${response.statusText}`);
+        }
+
+        const product = await response.json();
+
+        return {
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            description: cleanDescription(product.description),
+            image: product.image,
+            rating: product.rating.rate,
+        };
+    },
 }

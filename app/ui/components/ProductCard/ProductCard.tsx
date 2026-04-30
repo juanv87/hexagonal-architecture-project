@@ -1,7 +1,8 @@
 import { Product } from "@/app/domain/Product"
+import Link from "next/link";
 
 export const ProductCard = ({ product }: { product: Product }) => {
-    const { image, price, rating, title } = product;
+    const { image, price, rating, title, id } = product;
 
     // TODO: estos campos vendrían del dominio cuando el modelo lo soporte
     const originalPrice = Math.round(price * 1.25);
@@ -10,13 +11,15 @@ export const ProductCard = ({ product }: { product: Product }) => {
     return (
         <article className="bg-white rounded-2xl overflow-hidden shadow-sm @md:flex">
             <div className="relative bg-blue-50 p-6">
-                <img
-                    className="w-full h-44 object-contain"
-                    src={image}
-                    alt={title}
-                    width={200}
-                    height={200}
-                />
+                <Link href={`/products/${id}`}>
+                    <img
+                        className="w-full h-44 object-contain"
+                        src={image}
+                        alt={title}
+                        width={200}
+                        height={200}
+                    />
+                </Link>
                 {/*<span className="absolute top-3 right-3 bg-indigo-500 text-white text-xs font-medium px-3 py-1 rounded-full">
                     Available
                 </span>*/}
@@ -24,9 +27,11 @@ export const ProductCard = ({ product }: { product: Product }) => {
 
             <div className="p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-bold text-gray-900 text-sm leading-tight line-clamp-2">
-                        {title}
-                    </h3>
+                    <Link href={`/products/${id}`}>
+                        <h3 className="font-bold text-gray-900 text-sm leading-tight line-clamp-2">
+                            {title}
+                        </h3>
+                    </Link>
                     <div className="flex items-center gap-1 shrink-0 text-sm">
                         <span>⭐</span>
                         <span className="font-bold">{rating}</span>

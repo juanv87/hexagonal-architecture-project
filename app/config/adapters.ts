@@ -12,3 +12,12 @@ export const adapters = {
     fakestore: fakestoreAdapter,
     dummyjson: dummyJsonAdapter,
 } satisfies Record<string, IProductRepository>;
+
+export const activeAdapter = adapters.dummyjson;
+
+/*
+export const activeAdapter = 
+    process.env.PRODUCT_SOURCE === 'dummyjson' 
+        ? adapters.dummyjson 
+        : adapters.fakestore;
+*/

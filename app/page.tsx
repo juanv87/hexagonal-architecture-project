@@ -1,7 +1,7 @@
 import { ProductList } from "./ui/components/ProductList/ProductList";
 import { Suspense } from "react";
 import { ProductListSkeleton } from "./ui/components/Skeletons/ProductList";
-import { adapters } from "./config/adapters";
+import { activeAdapter, adapters } from "./config/adapters";
 
 export default function Home() {
   return (
@@ -12,7 +12,7 @@ export default function Home() {
       </header>
       <h2>Productos</h2>
       <Suspense fallback={<ProductListSkeleton />}>
-        <ProductList adapter={adapters.fakestore} />
+        <ProductList adapter={activeAdapter} />
       </Suspense>
     </div>
   );

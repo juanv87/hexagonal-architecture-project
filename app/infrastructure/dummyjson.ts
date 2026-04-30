@@ -16,6 +16,7 @@ function cleanDescription(description: string) {
     return description.replace(/<[^>]*>/g, '');
 }
 
+// Estos son los adaptadores, los que se conectan con la API
 export const dummyJsonAdapter: IProductRepository = {
     async findAll() {
         'use cache';
@@ -35,5 +36,24 @@ export const dummyJsonAdapter: IProductRepository = {
             image: product.images[0],
             rating: product.rating,
         }));
+    },
+    async findById(id: number) {
+        'use cache';
+        cacheLife('hours')
+        const response = await fetch(`https://dummyjson.com/products/${id}`);
+        if (!response.ok) {
+            throw new Error(`Error al obtener producto: ${response.statusText}`);
+        }
+
+        const product = await response.json();
+
+        return {
+            id: product.id,
+            title: product.title,
+            price: product.price,
+            description: cleanDescription(product.description),
+            image: product.images[0],
+            rating: product.rating,
+        };
     },
 }

@@ -40,6 +40,7 @@ export const fakestoreAdapter: IProductRepository = {
             description: cleanDescription(product.description),
             image: product.image,
             rating: product.rating.rate,
+            stock: product.rating.count,
         }));
     },
     async findById(id: number) {
@@ -59,6 +60,7 @@ export const fakestoreAdapter: IProductRepository = {
             description: cleanDescription(product.description),
             image: product.image,
             rating: product.rating.rate,
+            stock: product.rating.count,
         };
     },
 }

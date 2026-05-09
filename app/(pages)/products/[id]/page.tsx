@@ -1,5 +1,6 @@
 import { activeAdapter, adapters } from "@/app/config/adapters"
 import { getProductById } from "@/app/lib/product"
+import CartButton from "@/app/ui/components/CartButton/CartButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -34,6 +35,7 @@ export default async function ProductId({ params }: { params: Promise<{ id: stri
                     <p>{description}</p>
                     <p className="font-light text-2xl text-secondary">${price}</p>
                     <p>{stars}</p>
+                    <CartButton product={product} />
                 </div>
             </div>
         </main>

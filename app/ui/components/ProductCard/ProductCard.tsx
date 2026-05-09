@@ -1,5 +1,6 @@
 import { Product } from "@/app/domain/Product"
 import Link from "next/link";
+import CartButton from "../CartButton/CartButton";
 
 export const ProductCard = ({ product }: { product: Product }) => {
     const { image, price, rating, title, id } = product;
@@ -24,6 +25,8 @@ export const ProductCard = ({ product }: { product: Product }) => {
                     Available
                 </span>*/}
             </div>
+
+            <CartButton product={product} />
 
             <div className="p-4 space-y-2">
                 <div className="flex items-start justify-between gap-2">

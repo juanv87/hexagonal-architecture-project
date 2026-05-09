@@ -35,6 +35,7 @@ export const dummyJsonAdapter: IProductRepository = {
             description: cleanDescription(product.description),
             image: product.images[0],
             rating: product.rating,
+            stock: product.stock,
         }));
     },
     async findById(id: number) {
@@ -54,6 +55,7 @@ export const dummyJsonAdapter: IProductRepository = {
             description: cleanDescription(product.description),
             image: product.images[0],
             rating: product.rating,
+            stock: product.stock,
         };
     },
 }

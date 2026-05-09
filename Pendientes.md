@@ -1,6 +1,7 @@
-- Tailwind features
-- Agregar mas metodos a IProductRepository
+- Crear una base de datos en supabase con datos mockeados
 - Buscador
 - Filtros
 - Carrito
 - Autenticación
+- Base de datos
+- Administrador de productos, categorías, subcategorías, usuarios, etc.

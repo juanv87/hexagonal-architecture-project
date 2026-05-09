@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Montserrat, Playwrite_AR } from "next/font/google";
 import "./globals.css";
+import { Cart } from "./ui/components/Cart/Cart";
+import { IconCart } from "./ui/Icons/IconCart";
+import { HeaderNav } from "./ui/components/HeaderNav/HeaderNav";
 
 const montserrat = Montserrat({
   weight: ["300", "400", "500", "600", "700", "800", "900"],
@@ -23,6 +26,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html
       lang="en"
@@ -32,16 +36,8 @@ export default function RootLayout({
         <header className="text-center bg-gray-900 text-white">
           <div className="container mx-auto py-6 ">
             <h1 className="text-xl font-bold">My Shop</h1>
-            <nav>
-              <ul className="flex items-center gap-4">
-                <li>
-                  <a href="#">Productos</a>
-                </li>
-                <li>
-                  <a href="#">Carrito</a>
-                </li>
-              </ul>
-            </nav>
+
+            <HeaderNav />
           </div>
         </header>
         {children}
